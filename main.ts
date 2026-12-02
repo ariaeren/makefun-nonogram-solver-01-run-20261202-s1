@@ -87,12 +87,13 @@ for(let y=0;y<H;y++){let m=0,o=y*W;for(let x=0;x<W;x++)if(g[o+x]===U)m++;uR[y]=m
 for(let x=0;x<W;x++){let m=0;for(let y=0;y<H;y++)if(g[y*W+x]===U)m++;uC[x]=m;}
 };
 const tt=()=>{let m=0;for(let y=0;y<H;y++)m+=uR[y];return m;};
+const P=(a,b)=>pg(g,W,H,R,Sx,a,b,uR,uC,rD,cD,q);
 const sc=i=>{const x=i%W;se[0]=(i-x)/W;se[1]=H+x;};
 const st=(cs,num)=>{
 let m=0;
 for(let i=0;i<num;i++){const id=cs[i],x=id%W,y=(id-x)/W;if(!ss[y]){ss[y]=1;sL[m++]=y;}if(!ss[H+x]){ss[H+x]=1;sL[m++]=H+x;}}
 for(let i=0;i<m;i++)ss[sL[i]]=0;
-return pg(g,W,H,R,Sx,sL,m,uR,uC,rD,cD,q);
+return P(sL,m);
 };
 const pb=()=>{
 const list=[];for(let i=0;i<tot;i++)if(g[i]===U)list.push(i);
@@ -101,13 +102,13 @@ for(let li=0;li<list.length;li++){
 if(ab)return 0;
 const id=list[li];if(g[id]!==U)continue;
 const saved=g.slice();sc(id);g[id]=F;
-if(pg(g,W,H,R,Sx,se,2,uR,uC,rD,cD,q)<0){
+if(P(se,2)<0){
 g.set(saved);rc();g[id]=E;
-if(pg(g,W,H,R,Sx,se,2,uR,uC,rD,cD,q)<0)return-1;
+if(P(se,2)<0)return-1;
 moved=true;continue;
 }
 const ft=g.slice();g.set(saved);rc();g[id]=E;
-if(pg(g,W,H,R,Sx,se,2,uR,uC,rD,cD,q)<0){g.set(ft);rc();moved=true;continue;}
+if(P(se,2)<0){g.set(ft);rc();moved=true;continue;}
 forced.length=0;
 for(let k=0;k<list.length;k++){const j=list[k];if(saved[j]===U&&ft[j]!==U&&ft[j]===g[j]){saved[j]=ft[j];forced.push(j);}}
 g.set(saved);rc();
@@ -127,19 +128,19 @@ let cell=-1,bc=tot+1;
 if(isRow){const o=bl*W;for(let x=0;x<W;x++)if(g[o+x]===U&&uC[x]<bc){bc=uC[x];cell=o+x;}}
 else for(let y=0;y<H;y++)if(g[y*W+bl]===U&&uR[y]<bc){bc=uR[y];cell=y*W+bl;}
 if(cell<0)return false;
-const saved=g.slice();sc(cell);g[cell]=F;
-if(pg(g,W,H,R,Sx,se,2,uR,uC,rD,cD,q)>=0&&df())return true;
+const saved=g.slice();sc(cell);
+for(let t=0;t<2;t++){
+g.set(saved);rc();g[cell]=t?E:F;
+if(P(se,2)>=0&&df())return true;
 if(ab)return false;
-g.set(saved);rc();g[cell]=E;
-if(pg(g,W,H,R,Sx,se,2,uR,uC,rD,cD,q)>=0&&df())return true;
-if(ab)return false;
+}
 g.set(saved);rc();
 return false;
 };
 n=0;ab=false;
 const side=W>H?W:H,passes=side<=30?24:side<=55?60:1,searchOk=side<=55,cap=side<=30?350000:side<=55?650000:45000;
 mx=Math.min(cap,bg>2500?bg:2500);
-if(pg(g,W,H,R,Sx,null,0,uR,uC,rD,cD,q)<0)return g;
+if(P(null,0)<0)return g;
 if(tt()===0){dn=true;return g;}
 for(let p=0;p<passes;p++){
 if(ab)break;
